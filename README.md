@@ -88,6 +88,20 @@ After training, fill your checkpoint path in `demo.py`. Then run the following c
 CUDA_VISIBLE_DEVICES=0 python demo.py
 ```
 
+## pi.cpp QwenVLA Export
+
+`scripts/export_picpp_qwenvla_semantic.py` exports the pi.cpp QwenVLA/SemanticVLA-LIBERO contract with four ONNX stages:
+`semantic_prefill.onnx`, `semantic_decode_delta.onnx`, `semantic_reforward.onnx`, and `action_loop.onnx`.
+Run it from the QwenVLA/SemanticVLA-LIBERO environment that provides the `semanticvla` Python package.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python scripts/export_picpp_qwenvla_semantic.py \
+  --checkpoint /path/to/SemanticVLA-LIBERO/final_model/pytorch_model.pt \
+  --base-vlm /path/to/Qwen3-VL-4B-Instruct \
+  --libero-bddl-root /path/to/LIBERO/libero/libero/bddl_files \
+  --output-dir /path/to/qwenvla_libero
+```
+
 
 ## Experiments
 
@@ -127,8 +141,6 @@ If you find this work useful for your research, please kindly cite our paper.
   year={2026}
 }
 ```
-
-
 
 
 
